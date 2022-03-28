@@ -4,7 +4,7 @@ This guide will outline the process for migrating a course from legacy OLI into 
 
 ## Prerequisites
 
-- NodeJS 16+, Yarn, Git
+- [NodeJS 16+](https://nodejs.dev/learn/how-to-install-nodejs), [Yarn](https://classic.yarnpkg.com/lang/en/docs/install/), [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 - SVN URL and read-access to the repository of the course you want to migrate
 - AWS S3 access key & secret with read/write access
 
