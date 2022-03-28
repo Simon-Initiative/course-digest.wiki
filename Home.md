@@ -6,7 +6,7 @@ This guide will outline the process for migrating a course from legacy OLI into 
 
 - NodeJS 16+, Yarn, Git
 - SVN URL and read-access to the repository of the course you want to migrate
--
+- AWS S3 access key & secret with read/write access
 
 ## Procedure
 
