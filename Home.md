@@ -44,6 +44,11 @@ This guide will outline the process for migrating a course from legacy OLI into 
    svn co https://svn.oli.cmu.edu/svn/some/course/branch/v1_0_0 some_course_v1_0_0
    ```
 
+1. Ensure that the outputDir exists
+   ```
+   mkdir ./out
+   ```
+
 1. Run the course digest tool
 
    ```
