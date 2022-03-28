@@ -36,6 +36,7 @@ This guide will outline the process for migrating a course from legacy OLI into 
    ```
    AWS_ACCESS_KEY_ID=some-access-id
    AWS_SECRET_ACCESS_KEY=some-secret-access-key
+   MEDIA_BUCKET_NAME=some-s3-bucket-name
    ```
 
 1. Checkout the SVN repository of the course you wish to migrate into Torus
