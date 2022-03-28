@@ -32,11 +32,15 @@ This guide will outline the process for migrating a course from legacy OLI into 
    ```
 
 1. Create `.env` file and configure S3 access for media upload
-
    ```
-   AWS_ACCESS_KEY_ID=some-access-id
-   AWS_SECRET_ACCESS_KEY=some-secret-access-key
-   MEDIA_BUCKET_NAME=some-s3-bucket-name
+   touch .env && nano .env
+   ```
+
+   Enter the following variables with the correct substituted values
+   ```
+   AWS_ACCESS_KEY_ID=<some access id>
+   AWS_SECRET_ACCESS_KEY=<some secret access key>
+   MEDIA_BUCKET_NAME=<some s3 bucket name>
    ```
 
 1. Checkout the SVN repository of the course you wish to migrate into Torus
