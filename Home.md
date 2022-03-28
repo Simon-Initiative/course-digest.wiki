@@ -43,6 +43,8 @@ This guide will outline the process for migrating a course from legacy OLI into 
    MEDIA_BUCKET_NAME=<some s3 bucket name>
    ```
 
+   If using nano, press `Ctrl+w` to save and `Ctrl+x` to exit.
+
 1. Checkout the SVN repository of the course you wish to migrate into Torus
 
    ```
