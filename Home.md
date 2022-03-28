@@ -3,28 +3,57 @@
 This guide will outline the process for migrating a course from legacy OLI into Torus. At a high level, the process consists of using this digest tool to convert the XML content into a JSON format that Torus can ingest and upload media assets to S3.
 
 ## Prerequisites
-* NodeJS 16+, Yarn, Git
-* SVN URL and read-access to the repository of the course you want to migrate
-* 
 
+- NodeJS 16+, Yarn, Git
+- SVN URL and read-access to the repository of the course you want to migrate
+-
 
 ## Procedure
+
 1. Make sure you have all the necessary dependencies installed
-```
-> node -v
-v16.13.2
 
-> yarn -v
-1.22.17
+   ```
+   > node -v
+   v16.13.2
 
-> git --version
-git version 2.32.0
-```
+   > yarn -v
+   1.22.17
 
-2. Checkout the SVN repository of the course you wish to migrate into Torus
-```
-svn co https://svn.oli.cmu.edu/svn/some/course/branch/v1_0_0 some_course_v1_0_0
-```
+   > git --version
+   git version 2.32.0
+   ```
 
-3. Configure S3 access using .env
-    1. 
+1. Clone the course-digest repository and download dependencies
+
+   ```
+   git clone https://github.com/Simon-Initiative/course-digest.git
+   cd course-digest
+   yarn
+   ```
+
+1. Create `.env` file and configure S3 access for media upload
+
+   ```
+   AWS_ACCESS_KEY_ID=some-access-id
+   AWS_SECRET_ACCESS_KEY=some-secret-access-key
+   ```
+
+1. Checkout the SVN repository of the course you wish to migrate into Torus
+
+   ```
+   svn co https://svn.oli.cmu.edu/svn/some/course/branch/v1_0_0 some_course_v1_0_0
+   ```
+
+1. Run the course digest tool
+
+   ```
+   node ./node_modules/ts-node/dist/bin.js src/index.ts --operation convert --inputDir <svn course input dir> --outputDir ./out --mediaUrlPrefix <S3 bucket prefix>
+   ```
+
+   **NOTES:**
+
+   - The inputDir should be the absolute path to the svn course checked out in the earlier step
+   - The mediaUrlPrefix will be the full public url of the S3 bucket you are using to host your media assets, for example `https://torus-media.s3.amazonaws.com/media`
+   - The `convert` operation will ask you if you want to create a zip archive (required for torus ingestion) and if you want to upload media assets. An archive can always be created later by simply creating a zip of the outputDir and media assets can be uploaded later by running the `upload` operation if you choose no for these.
+
+Once you have a zip digest created and your media assets have been uploaded, you can ingest the zip into Torus as an administrator under Admin > Ingest Course Project.
