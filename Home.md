@@ -40,7 +40,7 @@ This guide will outline the process for migrating a course from legacy OLI into 
    ```
    AWS_ACCESS_KEY_ID=<some access id>
    AWS_SECRET_ACCESS_KEY=<some secret access key>
-   MEDIA_BUCKET_NAME=<some s3 bucket name>
+   MEDIA_BUCKET_NAME=<some s3 bucket url>
    ```
 
    If using nano, press `Ctrl+w` to save and `Ctrl+x` to exit.
@@ -59,7 +59,7 @@ This guide will outline the process for migrating a course from legacy OLI into 
 1. Run the course digest tool
 
    ```
-   node ./node_modules/ts-node/dist/bin.js src/index.ts --operation convert --inputDir <svn course input dir> --outputDir ./out --mediaUrlPrefix <S3 bucket prefix>
+   node ./node_modules/ts-node/dist/bin.js src/index.ts --operation convert --inputDir <svn course input dir> --outputDir ./out --mediaUrlPrefix <some s3 bucket url>
    ```
 
    **NOTES:**
