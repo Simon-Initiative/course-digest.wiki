@@ -51,21 +51,15 @@ This guide will outline the process for migrating a course from legacy OLI into 
    svn co https://svn.oli.cmu.edu/svn/some/course/branch/v1_0_0 some_course_v1_0_0
    ```
 
-1. Ensure that the outputDir exists
-   ```
-   mkdir ./out
-   ```
-
 1. Run the course digest tool
 
    ```
-   node ./node_modules/ts-node/dist/bin.js src/index.ts --operation convert --inputDir <svn course input dir> --outputDir ./out --mediaUrlPrefix <some s3 bucket url>
+   npm run start -- --operation convert --inputDir <local svn course dir>
    ```
 
    **NOTES:**
 
    - The inputDir should be the absolute path to the svn course checked out in the earlier step
-   - The mediaUrlPrefix will be the full public url of the S3 bucket you are using to host your media assets, for example `https://torus-media.s3.amazonaws.com/media`
    - The `convert` operation will ask you if you want to create a zip archive (required for torus ingestion) and if you want to upload media assets. An archive can always be created later by simply creating a zip of the outputDir and media assets can be uploaded later by running the `upload` operation if you choose no for these.
 
 Once you have a zip digest created and your media assets have been uploaded, you can ingest the zip into Torus as an administrator under Admin > Ingest Course Project.
