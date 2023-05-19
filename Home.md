@@ -69,6 +69,10 @@ This guide will outline the process for migrating a course from legacy OLI into 
      ```
      npm run start -- upload --mediaManifest <outputDir/_media-manifest.json>
      ```
+   -  Command line flags may be abbreviated as follows:
+       * -i for --inputDir
+       * -o for --outputDir
+       * 'convert' is the default operation and may be omitted.
 ***
 
 
