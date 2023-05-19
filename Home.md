@@ -51,7 +51,7 @@ This guide will outline the process for migrating a course from legacy OLI into 
    svn co https://svn.oli.cmu.edu/svn/some/course/branch/v1_0_0 some_course_v1_0_0
    ```
 
-1. Run the course digest tool (type all on one line)
+1. Run the course digest tool
 
    ```
    npm run start -- convert --inputDir <local svn course dir> --mediaUrlPrefix <https://MEDIA_URL/media>
