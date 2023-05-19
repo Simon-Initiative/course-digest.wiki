@@ -63,6 +63,9 @@ This guide will outline the process for migrating a course from legacy OLI into 
 
    - The mediaUrlPrefix will be used to reference uploaded media assets in converted course content. This can be constructed from the torus configuration variable MEDIA_URL by replacing "<MEDIA_URL>" with its value in the template `"https://<MEDIA_URL>/media"`. If using S3, the url prefix has the form `https://BUCKET-NAME.S3_SERVER_DOMAIN_NAME/media`
 
-   - The `convert` operation will ask you if you want to create a zip archive (required for torus ingestion) and if you want to upload media assets. An archive can always be created later by simply creating a zip of the outputDir and media assets can be uploaded later by running the `upload` operation if you choose no for these.
+   - The `convert` operation will ask you if you want to create a zip archive (required for torus ingestion) and if you want to upload media assets. An archive can always be created later by simply creating a zip of the outputDir and media assets can be uploaded later by running the `upload` operation if you choose no for these. To run the upload operation: 
+          `npm run start -- upload --mediaManifest <outputDir/_media-manifest.json>`
+***
 
-Once you have a zip digest created and your media assets have been uploaded, you can ingest the zip into Torus as an administrator under Admin > Ingest Course Project.
+
+Once you have a zip digest created and your media assets have been uploaded, you can ingest the zip into Torus as an administrator under Admin > V2 Ingest Course Project.
