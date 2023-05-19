@@ -40,7 +40,7 @@ This guide will outline the process for migrating a course from legacy OLI into 
    ```
    AWS_ACCESS_KEY_ID=<some access id>
    AWS_SECRET_ACCESS_KEY=<some secret access key>
-   MEDIA_BUCKET_NAME=<some s3 bucket url>
+   MEDIA_BUCKET_NAME=<some s3 bucket name>
    ```
 
    If using nano, press `Ctrl+w` to save and `Ctrl+x` to exit.
@@ -54,12 +54,13 @@ This guide will outline the process for migrating a course from legacy OLI into 
 1. Run the course digest tool
 
    ```
-   npm run start -- --operation convert --inputDir <local svn course dir>
+   npm run start -- --operation convert --inputDir <local svn course dir> --mediaUrlPrefix <https://MEDIA_URL/media>
    ```
 
    **NOTES:**
 
-   - The inputDir should be the absolute path to the svn course checked out in the earlier step
+   - The inputDir should be the path to the svn course checked out in the earlier step
+   - The mediaUrlPrefix will be used to reference uploaded media assets in converted course content. This can be constructed from the torus configuration variable MEDIA_URL by replacing "<MEDIA_URL>" with its value in the template "https://<MEDIA_URL>/media". If using S3, the url prefix has the form https://BUCKET-NAME.S3_SERVER_DOMAIN_NAME/media
    - The `convert` operation will ask you if you want to create a zip archive (required for torus ingestion) and if you want to upload media assets. An archive can always be created later by simply creating a zip of the outputDir and media assets can be uploaded later by running the `upload` operation if you choose no for these.
 
 Once you have a zip digest created and your media assets have been uploaded, you can ingest the zip into Torus as an administrator under Admin > Ingest Course Project.
