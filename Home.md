@@ -72,6 +72,8 @@ This guide will outline the process for migrating a course from legacy OLI into 
    -  Command line flags may be abbreviated as follows:
        * -i for --inputDir
        * -o for --outputDir
+       * -p for --mediaUrlPrefix
+       * -m for --mediaManifest
        * 'convert' is the default operation and may be omitted.
 ***
 
