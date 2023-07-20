@@ -69,13 +69,13 @@ This guide will outline the process for migrating a course from legacy OLI into 
      ```
      npm run start -- upload --mediaManifest <outputDir/_media-manifest.json>
      ```
+   - Advanced: Webcontent Bundle Option. Embedded HTML pages or activities may rely on the tree structure of the legacy webcontent space to access assets via relative urls. By default this is not preserved through migration. For this case, use flag `--webContentBundle <bundleName>` (abbreviation -w) to optionally upload all webcontent files into a tree-structured "bundle" identified by the given bundleName. Embedded activities will be migrated to load the root document from this tree-structured bundle so relative references from that document should still work as in legacy OLI. 
    -  Command line flags may be abbreviated as follows:
        * -i for --inputDir
        * -o for --outputDir
        * -p for --mediaUrlPrefix
        * -m for --mediaManifest
+       * -w for --webContentBundle
        * 'convert' is the default operation and may be omitted.
-***
-
 
 Once you have a zip digest created and your media assets have been uploaded, you can ingest the zip into Torus as an administrator under Admin > V2 Ingest Course Project.
