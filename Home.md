@@ -54,7 +54,7 @@ This guide will outline the process for migrating a course from legacy OLI into 
 1. Run the course digest tool
 
    ```
-   npm run start -- convert --inputDir <local svn course dir> --mediaUrlPrefix <https://MEDIA_URL/media>
+   npm start -- convert --inputDir <local svn course dir> --mediaUrlPrefix <https://MEDIA_URL/media>
    ```
 
    **NOTES:**
@@ -67,7 +67,7 @@ This guide will outline the process for migrating a course from legacy OLI into 
 
    - The `convert` operation will ask you if you want to create a zip archive (required for torus ingestion) and if you want to upload media assets. An archive can always be created later by simply creating a zip of the outputDir and media assets can be uploaded later by running the `upload` operation if you choose no for these. To run the upload operation after conversion:
      ```
-     npm run start -- upload --mediaManifest <outputDir/_media-manifest.json>
+     npm start -- upload --mediaManifest <outputDir/_media-manifest.json>
      ```
    - Advanced: Webcontent Bundle Option. By default, the directory tree structure of webcontent files is not preserved through migration. However, embedded HTML pages or activities may rely on the structure of the webcontent space to load supporting asset files via relative urls.  For this case, use flag `--webContentBundle <bundleName>` (abbreviation -w) to optionally upload all webcontent files into a tree-structured "bundle" identified by the given bundleName. Embedded activities will be migrated to load the root document from this tree-structured bundle so relative references from that document should still work as in legacy OLI. 
    -  Command line flags may be abbreviated as follows:
