@@ -17,8 +17,9 @@ Question types handled are
 
 Questions are tagged with the title of the assessment they came from.
 
-This version handles QTI version 1.2 format as exported by Canvas. It has also been tested on exports from Blackboard using the same version. It detects newer QTI 2.* format files and prints a message.
-
-Some known limits: All items receive default scoring. Questions with images or other media were not in our sample set; these are not handled.
-The conversion of calculated questions may be fragile since the answer formula is arbitrary mathML. Code generated for calculated questions should be carefully reviewed. 
+Limits: 
+* This version handles QTI version 1.2 format as exported by Canvas. It has also been tested on exports from Blackboard using the same version. It detects newer QTI 2.* format files and fails with a message.
+*All items receive default scoring. 
+*Questions with images or other media were not in our sample set; these are not handled.
+*The conversion of calculated questions may be fragile since the answer formula is arbitrary mathML and issues can arise about required precision in answers. Code generated for calculated questions should be carefully reviewed. 
 
