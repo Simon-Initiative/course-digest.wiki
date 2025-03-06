@@ -19,7 +19,7 @@ This will add all convertible questions into an ingestible archive as activity b
 
 Questions are tagged with the title of the assessment they came from.
 
-## Known Limits
+## Limits
 * This version handles QTI version 1.2 format, ideally as exported by Canvas. It has also been tested on exports from Blackboard which use the same basic version. It detects newer QTI 2.x format files and fails with a message.
 * All items receive default scoring. 
 * Questions with images or other media were not in our sample set; these are not yet handled, though expected in future versions.
