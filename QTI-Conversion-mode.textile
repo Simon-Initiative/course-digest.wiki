@@ -1,0 +1,24 @@
+QTI (Question and Test Interoperability) is a well recognized specification for machine graded assessment items. Most LMSs implement some mechanism for QTI import/export (though not always to the most current specification), and many test banks are available in QTI format. 
+
+The course-digest tool can be used to convert QTI-format exports of quiz questions into an ingestible archive. It is invoked by operation argument `qti` and otherwise takes same parameters as the convert operation. Short form:
+
+ npm start -- qti -i inputDir
+
+`inputDir` should be path to a folder containing one or more QTI packages in .zip format (must have this extension). Note spaces are required on both sides of the double-hyphen which serves as a separator.
+
+This will add all convertible questions into an ingestible archive as activity bank items. The intention is that these questions may then be made available for use in existing torus courses via the Torus Content Remix facility.
+
+Question types handled are 
+* Multiple Choice, 
+* Check All That Apply, 
+* Dropdown items (maybe multiple), 
+* Short Answer numeric, and 
+* Short Answer numeric with dynamic variables (corresponding to Canvas "calculated" question types).  
+
+Questions are tagged with the title of the assessment they came from.
+
+This version handles QTI version 1.2 format as exported by Canvas. It has also been tested on exports from Blackboard using the same version. It detects newer QTI 2.* format files and prints a message.
+
+Some known limits: All items receive default scoring. Questions with images or other media were not in our sample set; these are not handled.
+The conversion of calculated questions may be fragile since the answer formula is arbitrary mathML. Code generated for calculated questions should be carefully reviewed. 
+
