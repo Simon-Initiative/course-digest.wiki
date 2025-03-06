@@ -1,6 +1,7 @@
-QTI (Question and Test Interoperability) is a well recognized specification for machine graded assessment items. Most LMSs implement some mechanism for QTI import/export (though not always to the most current specification), and many test banks are available in QTI format. 
+QTI (Question and Test Interoperability) is a well recognized specification for machine graded assessment items. Most LMSs implement some mechanism for QTI import/export (though not always to the most current specification), and many test banks are available in QTI format. The course-digest tool can be used to convert QTI-format exports of quiz questions into an ingestible archive.
 
-The course-digest tool can be used to convert QTI-format exports of quiz questions into an ingestible archive. It is invoked by operation argument <code>qti</code> and otherwise takes same parameters as the convert operation. Short form:
+## Usage
+QTI conversion is invoked by operation argument <code>qti</code> and otherwise takes same parameters as the convert operation. Short form:
 
 <pre><code>npm start -- qti -i inputDir</code></pre>
 
@@ -8,7 +9,7 @@ _inputDir_ should be path to a folder containing one or more QTI packages in .zi
 
 This will add all convertible questions into an ingestible archive as activity bank items. The intention is that these questions may then be made available for use in existing torus courses via the Torus Content Remix facility.
 
-Question types handled are 
+## Question types handled
 * Multiple Choice, 
 * Check All That Apply, 
 * Dropdown items (maybe multiple), 
@@ -17,8 +18,8 @@ Question types handled are
 
 Questions are tagged with the title of the assessment they came from.
 
-Limits: 
-* This version handles QTI version 1.2 format as exported by Canvas. It has also been tested on exports from Blackboard using the same version. It detects newer QTI 2.* format files and fails with a message.
+## Known Limits
+* This version handles QTI version 1.2 format, ideally as exported by Canvas. It has also been tested on exports from Blackboard which use the same basic version. It detects newer QTI 2.x format files and fails with a message.
 * All items receive default scoring. 
 * Questions with images or other media were not in our sample set; these are not yet handled, though expected in future versions.
 * Any custom feedback is not processed.
