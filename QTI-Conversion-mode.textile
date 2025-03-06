@@ -4,6 +4,7 @@ The course-digest tool can be used to convert QTI-format exports of quiz questio
 
  npm start -- qti -i inputDir
 
+
 `inputDir` should be path to a folder containing one or more QTI packages in .zip format (must have this extension). Note spaces are required on both sides of the double-hyphen which serves as a separator.
 
 This will add all convertible questions into an ingestible archive as activity bank items. The intention is that these questions may then be made available for use in existing torus courses via the Torus Content Remix facility.
