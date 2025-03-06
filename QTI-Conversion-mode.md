@@ -1,5 +1,5 @@
-# QTI
-QTI (Question and Test Interoperability) is a well recognized specification for machine graded assessment items. Most LMSs implement some mechanism for QTI import/export (though not always to the most current specification), and many test banks are available in QTI format. The course-digest tool can be used to convert QTI-format exports of quiz questions into an ingestible archive.
+## QTI
+[QTI® (Question and Test Interoperability)](https://www.1edtech.org/standards/qti) is a well recognized specification for machine graded assessment items. Most LMSs implement some mechanism for QTI import/export, though not always to the most current specification, and many test banks are available in QTI format. The course-digest tool can be used to convert QTI-format exports of quiz questions into a Torus-ingestible archive.
 
 ## Usage
 QTI conversion is invoked by operation argument <code>qti</code> and otherwise takes same parameters as the convert operation. Short form:
