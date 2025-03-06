@@ -15,13 +15,13 @@ This will add all convertible questions into an ingestible archive as activity b
 * Check All That Apply, 
 * Dropdown items (maybe multiple), 
 * Short Answer numeric, and 
-* Short Answer numeric with dynamic variables (corresponding to Canvas "calculated" question types).  
+* Short Answer numeric with dynamic variables (corresponding to Canvas "Formula" question types).  
 
-Questions are tagged with the title of the assessment they came from.
+Questions are tagged with the title of the assessment they came from, as specified in the export.
 
 ## Limits
-* This version handles QTI version 1.2 format, ideally as exported by Canvas. It has also been tested on exports from Blackboard which use the same basic version. It detects newer QTI 2.x format files and fails with a message.
-* All items receive default scoring. 
+* This version handles only QTI version 1.2 format, ideally as exported by Canvas. It has also been run successfully on exports from Blackboard which use the same basic QTI version. It detects newer QTI 2.x format files and fails with a message.
+* All items receive default scoring with no partial credit.
 * Questions with images or other media were not in our sample set; these are not yet handled, though expected in future versions.
 * Any custom feedback is not processed.
 * The conversion of calculated questions may be fragile since the answer formula is arbitrary mathML and issues can arise about required precision in answers. Code generated for calculated questions should be carefully reviewed. 
