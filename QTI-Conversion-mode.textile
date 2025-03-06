@@ -2,10 +2,9 @@ QTI (Question and Test Interoperability) is a well recognized specification for 
 
 The course-digest tool can be used to convert QTI-format exports of quiz questions into an ingestible archive. It is invoked by operation argument `qti` and otherwise takes same parameters as the convert operation. Short form:
 
- npm start -- qti -i inputDir
+<pre><code>npm start -- qti -i inputDir</code></pre>
 
-
-`inputDir` should be path to a folder containing one or more QTI packages in .zip format (must have this extension). Note spaces are required on both sides of the double-hyphen which serves as a separator.
+_inputDir_ should be path to a folder containing one or more QTI packages in .zip format (must have this extension). Note spaces are required on both sides of the double-hyphen which serves as a separator.
 
 This will add all convertible questions into an ingestible archive as activity bank items. The intention is that these questions may then be made available for use in existing torus courses via the Torus Content Remix facility.
 
